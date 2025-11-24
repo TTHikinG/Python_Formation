@@ -1,0 +1,40 @@
+class CompteBancaire:
+    def __init__(self, solde_initial=0.0):
+        self.__solde = solde_initial
+
+    def deposer(self, montant):
+        if montant > 0:
+            self.__solde += montant
+            return True
+        return False
+
+    def retirer(self, montant):
+        if 0 < montant <= self.__solde:
+            self.__solde -= montant
+            return True
+        return False
+
+    def get_solde(self):
+        return self.__solde
+
+
+class Client:
+    def __init__(self, nom, solde_initial=0.0):
+        self.nom = nom
+        self.compte = CompteBancaire(solde_initial)
+
+    def afficher(self):
+        print(f"Client : {self.nom}, Solde : {self.compte.get_solde()}€")
+
+
+# Test
+if __name__ == "__main__":
+    cli = Client("Yassir", 100)  # Solde initial optionnel
+    cli.compte.deposer(300)
+    cli.compte.retirer(50)
+    cli.afficher()
+    
+    # Test avec un autre client
+    cli2 = Client("Sophie")
+    cli2.compte.deposer(500)
+    cli2.afficher()
